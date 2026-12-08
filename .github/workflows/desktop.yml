@@ -1,0 +1,79 @@
+name: Desktop apps
+
+# Builds the Windows and Mac installers and attaches them to a GitHub Release.
+# Runs when the app or desktop project changes, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'firebase.js'
+      - 'config.js'
+      - 'desktop/**'
+      - '.github/workflows/desktop.yml'
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Intel Mac machines have more capacity; the build is still universal (Apple Silicon + Intel)
+          - platform: macos-15-intel
+            args: --target universal-apple-darwin
+          - platform: windows-latest
+            args: ''
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect the app files
+        shell: bash
+        run: |
+          mkdir -p desktop/dist/icons
+          cp index.html firebase.js config.js manifest.webmanifest desktop/dist/
+          cp icons/* desktop/dist/icons/
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ startsWith(matrix.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+
+      - name: Generate app icons
+        working-directory: desktop
+        run: npx --yes @tauri-apps/cli@2 icon app-icon.png
+
+      - name: Build and publish
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: desktop
+          tauriScript: npx --yes @tauri-apps/cli@2
+          args: ${{ matrix.args }}
+          tagName: desktop-v__VERSION__
+          releaseName: 'Pluma desktop __VERSION__'
+          releaseBody: |
+            Pluma para escritorio / Pluma for desktop
+
+            Windows: descarga el archivo .exe y ábrelo. Si aparece "Windows protegió tu PC", haz clic en Más información y luego en Ejecutar de todas formas.
+            Mac: descarga el archivo .dmg y arrastra Pluma a Aplicaciones. La primera vez, haz clic derecho en la app y elige Abrir, o ve a Configuración del Sistema › Privacidad y seguridad › Abrir de todas formas.
+
+            Windows: download the .exe and run it. If you see "Windows protected your PC", click More info, then Run anyway.
+            Mac: download the .dmg and drag Pluma to Applications. The first time, right-click the app and choose Open, or use System Settings › Privacy & Security › Open Anyway.
+          releaseDraft: false
+          prerelease: false
