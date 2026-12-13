@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171B23" media="(prefers-color-scheme: dark)"><meta name="description" content="Pluma: editor de guiones de cine y programas"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pluma"><meta name="apple-mobile-web-app-status-bar-style" content="default"><rect x='4' y='4' width='56' height='56' rx='14' fill='%23E24C8C'/><path d='M32 13C32 13 18 29 18 37a14 12.5 0 0 0 28 0C46 29 32 13 32 13Z' fill='%23FFF7FA'/></svg>"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}body{font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script src="config.js"></script><script src="firebase.js"></script></head><body><title>Pluma</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171B23" media="(prefers-color-scheme: dark)"><meta name="description" content="Pluma: editor de guiones de cine y programas"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pluma"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}body{font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script src="config.js"></script><script src="firebase.js"></script></head><body><title>Pluma</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -355,6 +355,43 @@ button { cursor: pointer; }
   .stat-extra { display: none; }
   .status .st-long { display: none; }
 }
+/* ---------- phone ---------- */
+.only-phone { display: none; }
+html { overflow: hidden; }
+@media (max-width: 900px) {
+  .side { visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+  .side.open { visibility: visible; transition: transform .2s ease; }
+}
+@media (max-width: 640px) {
+  #app { grid-template-rows: auto 1fr; }
+  .top { flex-wrap: nowrap; gap: 4px; padding-block: 6px; }
+  .brand { font-size: 0; gap: 0; }
+  .top > .seg-toggle, .top > .stat, #btnPrompter, #btnMeta, #btnExport, #btnInstall, #btnLang, #btnTheme, #btnSettings { display: none !important; }
+  .status .st-text { display: none; }
+  .status { padding: 10px 8px; }
+  .only-phone { display: inline-grid; place-items: center; }
+  .top .icon-btn { min-width: 40px; min-height: 40px; font-size: 20px; }
+  .title-in { flex: 1 1 0; width: 0; font-size: 16px; }
+  .top > * { flex-shrink: 0; }
+  .top > .title-in { flex-shrink: 1; }
+  #app { width: 100vw; overflow: hidden; }
+  /* the line-type picker sits at the bottom, just above the on-screen keyboard */
+  .tools { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 36; border-bottom: 0; border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 18px rgba(10,14,22,.08); gap: 6px; padding-block: 8px max(8px, env(safe-area-inset-bottom, 0px)); scrollbar-width: none; }
+  .tools::-webkit-scrollbar { display: none; }
+  .tools kbd, .tools .lbl { display: none; }
+  .tools .chip { padding: 9px 14px; font-size: 15px; }
+  .tools .icon-btn { min-width: 40px; min-height: 40px; font-size: 18px; }
+  .tools .hlbtn { width: 30px; height: 30px; flex: none; }
+  .desk { padding-block: 14px 150px; padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); scroll-padding-bottom: 90px; }
+  .paper.film.reflow { padding-block: 22px 48px; padding-inline-start: 34px; padding-inline-end: 14px; }
+  /* menus open as a sheet from the bottom of the screen */
+  .pop { left: 8px !important; right: 8px; top: auto !important; bottom: calc(var(--kb, 0px) + 8px + env(safe-area-inset-bottom, 0px)); min-width: 0; max-width: none; max-height: 72vh; border-radius: 14px; padding: 10px; }
+  .menu-item { padding: 11px 12px; }
+  .toast { left: 12px; right: 12px; transform: none; width: auto; justify-content: space-between; bottom: calc(var(--kb, 0px) + 76px + env(safe-area-inset-bottom, 0px)); }
+  .findbar { inset-inline: 8px !important; width: auto; }
+  .ac { max-width: calc(100vw - 16px); }
+}
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
 </style>
 <style id="geoCSS"></style>
@@ -376,6 +413,7 @@ button { cursor: pointer; }
     <button class="tbtn" id="btnInstall" hidden>⤓ تثبيت</button>
     <button class="icon-btn" id="btnLang" title="English">EN</button>
     <button class="icon-btn" id="btnTheme" aria-label="المظهر" style="display:inline-grid;place-items:center"></button>
+    <button class="icon-btn only-phone" id="btnMore" aria-label="More">⋯</button>
     <button class="icon-btn" id="btnSettings" aria-label="الإعدادات">⚙</button>
   </header>
   <div class="tools" id="tools"></div>
@@ -2411,6 +2449,29 @@ function applyTheme() {
   b.title = L('المظهر: ', 'Appearance: ', 'Apariencia: ') + name; b.setAttribute('aria-label', b.title);
 }
 let themeOwned = false;
+/* ---------- phone: header menu and keyboard ---------- */
+$('#btnMore').addEventListener('click', e => {
+  if (popEl && popAnchor === e.currentTarget) return closePop();
+  const s = cur(), item = (k, a, b, on) => `<button class="menu-item" data-more="${k}"${on ? ' aria-pressed="true"' : ''}><b>${on ? '✓ ' : ''}${a}</b>${b ? `<small>${b}</small>` : ''}</button>`;
+  const stat = $('#stat').textContent.trim();
+  openPop(e.currentTarget,
+    (stat ? `<h4>${esc(stat)}</h4>` : '') +
+    item('modeFilm', $('#modeFilm').textContent, '', s.mode === 'film') + item('modeShow', $('#modeShow').textContent, '', s.mode === 'show') +
+    '<div class="menu-sep"></div>' +
+    item('btnPrompter', $('#btnPrompter').textContent) + item('btnMeta', $('#btnMeta').textContent) + item('btnExport', $('#btnExport').textContent) +
+    ($('#btnInstall').hidden ? '' : item('btnInstall', $('#btnInstall').textContent)) +
+    '<div class="menu-sep"></div>' +
+    item('btnLang', $('#btnLang').title || $('#btnLang').textContent) + item('btnTheme', L('المظهر: فاتح أو داكن', 'Appearance: light or dark', 'Apariencia: clara u oscura')) + item('btnSettings', L('الإعدادات', 'Settings', 'Ajustes')),
+    ev => { const b = ev.target.closest('[data-more]'); if (!b) return; const id = b.dataset.more; closePop(); setTimeout(() => $('#' + id).click(), 0); });
+});
+// on a phone, keep the current line type's button in view in the bottom bar
+{ const mt = markToolbar; markToolbar = function () { mt.apply(this, arguments); if (innerWidth <= 640) { const on = $('#tools .chip.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }; }
+// keep bottom bars above the on-screen keyboard (iPhone keeps the page size and overlays the keyboard)
+if (window.visualViewport) {
+  const kb = () => { const v = visualViewport, h = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)); document.documentElement.style.setProperty('--kb', (h > 60 ? h : 0) + 'px'); };
+  visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb); kb();
+}
+
 $('#btnTheme').addEventListener('click', () => {
   const order = ['auto', 'light', 'dark'];
   settings.theme = order[(order.indexOf(settings.theme) + 1) % 3]; saveSettings(); applyTheme();
