@@ -1,5 +1,5 @@
 // Pluma: keeps the app on the device so it works offline
-const VERSION = 'pluma-1.0.5';
+const VERSION = 'pluma-1.0.6';
 const ASSETS = ['./', 'index.html', 'firebase.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'config.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
