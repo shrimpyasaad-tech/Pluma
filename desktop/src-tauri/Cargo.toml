@@ -1,6 +1,6 @@
 [package]
 name = "pluma"
-version = "1.0.7"
+version = "1.0.8"
 description = "Pluma: screenwriting"
 edition = "2021"
 
